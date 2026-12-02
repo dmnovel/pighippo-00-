@@ -7,7 +7,7 @@ const PLATFORM_OPTIONS=['리디','교보eBook','YES24','알라딘','카카오페
 const isMaster=!!document.getElementById('mobileMenuBtn');
 const state=window.__dmState;
 function persistMasterTab(tab){try{sessionStorage.setItem('dm_master_active_tab',tab)}catch{}}
-const MASTER_DATA_FILE='cefc6b96f8f7df3b.bin';
+const MASTER_DATA_FILE='bbe40a011548c364.bin';
 const norm=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,'');
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function readStore(){
