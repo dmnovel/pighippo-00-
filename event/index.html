@@ -1767,7 +1767,19 @@ header h1.title>img{width:110px!important;max-width:100%;margin-left:0!important
  .card .event-badges:has(.special-type) .event-badge.type.special-type{font-size:clamp(11px,3.4vw,13px)!important;padding:0 6px!important;min-width:max-content!important;}
 }
 </style>
-<style id="saldeul-round-filter-style">.event-type-round{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}.event-type-round>div,.event-type-round select{min-width:0;width:100%}@media(min-width:981px) and (max-width:1100px){.event-type-round select{padding-left:6px;padding-right:6px}}</style></head><body><script id="event-tab-restore-prep-script">
+<style id="saldeul-round-filter-style">.event-type-round{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}.event-type-round>div,.event-type-round select{min-width:0;width:100%}@media(min-width:981px) and (max-width:1100px){.event-type-round select{padding-left:6px;padding-right:6px}}</style><style id="saldeul-desktop-filter-rows">
+@media(min-width:981px){
+  #detailRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #detailRow>div{min-width:0}
+  #detailRow>.event-type-round{grid-column:2 / span 2;gap:10px}
+}
+</style><style id="saldeul-event-favorite-state">
+html:not([data-theme="dark"]) body:not(.favorite-mode) #tasteTopBtn:focus:not(:focus-visible):not(:hover){border-color:#D9DCE1!important}
+body:not(.favorite-mode) #tasteTopBtn:focus:not(:focus-visible):not(:hover){box-shadow:none!important}
+body.favorite-mode #tasteTopBtn{background:#F2F0FA;color:#7B68B6;border-color:#E5E7EB}
+html[data-theme="dark"] body.favorite-mode #tasteTopBtn{background:#312E3D!important;color:#C4B5FD!important;border-color:#6D5A9E!important}
+html[data-theme="colorblind"] body.favorite-mode #tasteTopBtn{background:#EAF4FB!important;color:#005A8D!important;border-color:#0072B2!important;box-shadow:0 0 0 1px #0072B2 inset!important}
+</style></head><body><script id="event-tab-restore-prep-script">
 (function(){
   try{
     const tab=sessionStorage.getItem('dm_event_active_tab');
@@ -1856,4 +1868,27 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script src="../purchase_event.js"></script>
-</body></html>
+<script id="saldeul-event-controls-state">
+(function(){
+  const row=document.getElementById('detailRow');
+  const group=row?.querySelector('.event-type-round');
+  const exclude=document.getElementById('exclude')?.parentElement;
+  const mq=window.matchMedia('(min-width:981px)');
+  function order(){
+    if(!row||!group||!exclude)return;
+    const focus=exclude.contains(document.activeElement)?document.activeElement:null;
+    if(mq.matches && exclude.nextElementSibling!==group)row.insertBefore(exclude,group);
+    else if(!mq.matches && group.nextElementSibling!==exclude)row.insertBefore(exclude,group.nextElementSibling);
+    if(focus && document.activeElement!==focus)focus.focus({preventScroll:true});
+  }
+  order();
+  if(mq.addEventListener)mq.addEventListener('change',order);
+  else if(mq.addListener)mq.addListener(order);
+
+  const fav=document.getElementById('tasteTopBtn');
+  if(!fav)return;
+  function setPressed(){fav.setAttribute('aria-pressed',String(document.body.classList.contains('favorite-mode')))}
+  setPressed();
+  new MutationObserver(setPressed).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script></body></html>
