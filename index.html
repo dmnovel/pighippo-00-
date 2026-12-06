@@ -1776,8 +1776,12 @@ html[data-theme="dark"] .menu-update-footer{color:#aaa}
 </script><style id="sticker-mobile-align">@media(max-width:980px){header h1.title>img{margin-left:0!important;margin-right:auto!important;max-width:100%;width:110px!important}}</style><style id="saldeul-active-event-outline">
 @media(min-width:981px){
   html[data-pc-event-initial="active"][data-pc-event-ready="1"] #pcEventTopBtn:not([hidden]){
-    border-color:var(--accent)!important;
-    border-color:color-mix(in srgb,var(--accent) 60%,var(--line))!important;
+    border-color:#D99AB4!important;
+    box-shadow:0 0 0 1px rgba(219,127,165,.18),0 0 9px rgba(226,112,159,.25)!important;
+  }
+  html[data-theme="dark"][data-pc-event-initial="active"][data-pc-event-ready="1"] #pcEventTopBtn:not([hidden]){
+    border-color:#C27A9A!important;
+    box-shadow:0 0 0 1px rgba(229,136,176,.16),0 0 10px rgba(232,123,168,.27)!important;
   }
 }
 </style></head><body><div class="top-link-row"><div class="top-actions"><a class="ridi-top-btn" href="https://ridibooks.com/bl/ebook" target="_blank" rel="noopener noreferrer">리디로</a><a class="ridi-top-btn pc-event-top-btn" id="pcEventTopBtn" href="./event/" target="_blank" rel="noopener noreferrer" hidden>이벤트</a><button class="top-menu-btn" id="dateIndexBtn" type="button">목록</button><button class="top-menu-btn" id="pcRecentViewedBtn" type="button" data-open-recent-viewed aria-haspopup="dialog" aria-controls="recentViewedBackdrop">최근클릭</button><button class="heart-top-btn" id="tasteTopBtn" type="button" aria-label="찜 목록">찜💚</button><button class="pc-theme-top-btn" id="pcThemeBtn" type="button" aria-label="화면모드 선택" aria-haspopup="dialog" aria-controls="pcThemeBackdrop">화면모드</button><button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="메뉴" aria-haspopup="dialog" aria-controls="mobileMenuBackdrop"><span aria-hidden="true">☰</span><span class="mobile-menu-dot" id="mobileMenuDot" aria-hidden="true"></span></button>
