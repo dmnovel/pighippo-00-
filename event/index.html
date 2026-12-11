@@ -1779,7 +1779,27 @@ body:not(.favorite-mode) #tasteTopBtn:focus:not(:focus-visible):not(:hover){box-
 body.favorite-mode #tasteTopBtn{background:#F2F0FA;color:#7B68B6;border-color:#E5E7EB}
 html[data-theme="dark"] body.favorite-mode #tasteTopBtn{background:#312E3D!important;color:#C4B5FD!important;border-color:#6D5A9E!important}
 html[data-theme="colorblind"] body.favorite-mode #tasteTopBtn{background:#EAF4FB!important;color:#005A8D!important;border-color:#0072B2!important;box-shadow:0 0 0 1px #0072B2 inset!important}
-</style></head><body><script id="event-tab-restore-prep-script">
+</style><style id="saldeul-move-notice-style">
+#saldeulMoveNotice{position:fixed;inset:0;box-sizing:border-box;margin:auto;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;padding:23px 20px 16px;border:1px solid #e5e7eb;border-radius:18px;background:#fff;color:#232327;text-align:center;box-shadow:0 18px 48px #0003}
+#saldeulMoveNotice::backdrop{background:#27272a70}
+html:has(#saldeulMoveNotice[open]){overflow:hidden}
+#saldeulMoveNotice h2{margin:0 0 12px;color:#c02133;font-size:clamp(27px,7vw,32px);font-weight:900;line-height:1.22;letter-spacing:-.025em}
+#saldeulMoveNotice .sd-move-announcement{font-size:17px;font-weight:800;margin:0 0 9px;line-height:1.5}
+#saldeulMoveNotice .sd-move-copy{margin:0;line-height:1.6;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+#saldeulMoveNotice .sd-move-backup{display:block;margin-top:4px;font-size:13px;color:#52525b}
+#saldeulMoveNotice a.sd-move-event{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;margin:16px 0 0;padding:6px 12px;background:#f2f0fa;color:#5f4a9a;border:1px solid #b7a7e5;border-radius:12px;text-decoration:none;font-size:15px;font-weight:800}
+#saldeulMoveNotice .sd-move-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:1px solid #e5e7eb;padding-top:12px}
+#saldeulMoveNotice button.sd-move-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:0 12px;border:1px solid #dedee4;border-radius:9px;background:#f5f5f7;color:#28282c;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+#saldeulMoveNotice button.sd-move-close{background:#ededf1}
+#saldeulMoveNotice :is(button,a):focus-visible{outline:2px solid #8368bd;outline-offset:2px}
+html[data-theme="dark"] #saldeulMoveNotice{background:#242427;color:#f4f4f5;border-color:#3f3f46}
+html[data-theme="dark"] #saldeulMoveNotice h2{color:#ff8190}
+html[data-theme="dark"] #saldeulMoveNotice .sd-move-backup{color:#d4d4d8}
+html[data-theme="dark"] #saldeulMoveNotice a.sd-move-event{background:#332b49;color:#e6d8ff;border-color:#6d5c92}
+html[data-theme="dark"] #saldeulMoveNotice .sd-move-actions{border-color:#3f3f46}
+html[data-theme="dark"] #saldeulMoveNotice button.sd-move-button{background:#37373f;color:#f4f4f5;border-color:#52525b}
+</style>
+</head><body><script id="event-tab-restore-prep-script">
 (function(){
   try{
     const tab=sessionStorage.getItem('dm_event_active_tab');
@@ -1891,4 +1911,37 @@ document.addEventListener('click',function(e){
   setPressed();
   new MutationObserver(setPressed).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
-</script></body></html>
+</script>
+<dialog data-page="event" id="saldeulMoveNotice" aria-labelledby="saldeulMoveNoticeTitle" aria-describedby="saldeulMoveNoticeCopy">
+  <h2 id="saldeulMoveNoticeTitle">중 요 ❗️</h2>
+  <p class="sd-move-announcement">사이트 주소 이전 예정입니다.</p>
+  <p id="saldeulMoveNoticeCopy" class="sd-move-copy">찜과 장바구니에 작품을 담으신 토리들은 반드시 데이터 백업을 진행해주시기 바랍니다.<span class="sd-move-backup">(마스터 화면에서 [설정백업] 버튼 클릭 후 저장)</span></p>
+  <a class="sd-move-event" href="./">이벤트 페이지 오픈🛒</a>
+  <div class="sd-move-actions">
+    <button class="sd-move-button sd-move-today" type="button">오늘 하루 닫기</button>
+    <button class="sd-move-button sd-move-close" type="button" autofocus>닫기</button>
+  </div>
+</dialog>
+<script id="saldeul-move-notice-script">
+(function(){
+  const modal=document.getElementById('saldeulMoveNotice');
+  const dateKey='saldeul_move_notice_20261212_kst';
+  const today=()=>new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10);
+  const skippedToday=()=>{try{return localStorage.getItem(dateKey)===today()}catch{return false}};
+  function show(){if(!modal.open&&!skippedToday()&&typeof modal.showModal==='function')modal.showModal()}
+  function close(){if(modal.open)modal.close()}
+  modal.querySelector('.sd-move-close').addEventListener('click',close);
+  modal.querySelector('.sd-move-today').addEventListener('click',()=>{
+    try{localStorage.setItem(dateKey,today())}catch{}
+    close();
+  });
+  modal.querySelector('.sd-move-event').addEventListener('click',event=>{
+    if(modal.dataset.page==='event'&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)event.preventDefault();
+    close();
+  });
+  window.addEventListener('pageshow',event=>{if(event.persisted){if(skippedToday())close();else show()}});
+  window.addEventListener('storage',event=>{if(event.key===dateKey&&event.newValue===today())close()});
+  show();
+})();
+</script>
+</body></html>
